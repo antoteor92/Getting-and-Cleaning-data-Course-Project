@@ -1,30 +1,51 @@
 ---
 title: "CodeBook.md"
-author: "Antonella Teora"
+author: "Antonella"
 date: "2026-12-29"
-output: html_document
+output:
+  html_document: default
+  pdf_document: default
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
+# Human Activity Recognition: Data Cleaning
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+## 1. Introduction
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+The aim of this analysis is to create a tidy dataset from the Human Activity Recognition data collected through smartphone sensors.
 
-```{r cars}
-summary(cars)
-```
+The dataset contains accelerometer and gyroscope measurements recorded during different physical activities.
 
-## Including Plots
+The analysis focuses on mean and standard deviation measurements.
 
-You can also embed plots, for example:
+## 2. Input Data and Variables
 
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
+The analysis uses the following datasets:
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+- `X_train`, `X_test`: Sensor measurements.
+- `y_train`, `y_test`: Activity identifiers.
+- `subject_train`, `subject_test`: Subject identifiers.
+- `features`: Names of the measured variables.
+- `activity_labels`: Descriptive names of the activities.
+
+The main variables are:
+
+- **subject**: Identifies each participant.
+- **activity**: Indicates the physical activity performed.
+- **Sensor measurements**: Mean and standard deviation values derived from accelerometer and gyroscope signals.
+
+## 3. Data Cleaning Process
+
+The data cleaning procedure consists of five steps:
+
+1. **Merging datasets:** Training and test observations are combined into a single dataset.
+2. **Selecting variables:** Only measurements containing `mean` or `std` in their names are retained.
+3. **Labelling activities:** Numerical activity codes are replaced with descriptive activity names.
+4. **Renaming variables:** Columns are assigned meaningful names using the `features` dataset.
+5. **Creating tidy data:** The average of each selected measurement is calculated for every subject and activity.
+
+The resulting dataset contains one row for each subject-activity combination and one column for each variable.
+

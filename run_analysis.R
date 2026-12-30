@@ -1,5 +1,7 @@
 library (dplyr)
 
+#Note: This script assumes the input data objects have already been imported
+
 # 1. Merges the training and the test sets to create one data set
 train<-bind_cols(subject_train, y_train, X_train)
 test<-bind_cols(subject_test,y_test, X_test)
